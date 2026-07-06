@@ -1,0 +1,59 @@
+.data-rows {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 24px 24px;
+    overflow-x: auto;
+}
+
+.data-rows table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.data-rows thead tr {
+    background: var(--accent);
+}
+
+.data-rows thead th {
+    text-align: left;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.data-rows tbody td {
+    text-align: left;
+    padding: 14px 20px;
+    font-size: 16px;
+    color: var(--text-h);
+    border-top: 1px solid var(--border);
+}
+
+.data-rows tbody tr:nth-child(even) {
+    background: var(--code-bg);
+}
+
+.data-rows tbody tr:hover {
+    background: var(--accent-bg);
+}
+
+.data-rows .symbol {
+    color: var(--text);
+    letter-spacing: 0.4px;
+}
+
+.data-rows .price {
+    font-weight: 600;
+}
+
+.data-rows .empty-state {
+    padding: 24px;
+    text-align: center;
+    color: var(--text);
+}
