@@ -1,8 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router';
 import { DefaultApi } from 'finnhub';
 import './DataRows.css';
 
-export default function DataRows({ quotes: visibleQuotes, onQuotesLoaded }) {
+export default function DataRows({ quotes: visibleQuotes, onQuotesLoaded, onSelectStock }) {
     const [micronQuote, setMicronQuote] = useState(null);
     const [sandiskQuote, setSandiskQuote] = useState(null);
     const [teslaQuote, setTeslaQuote] = useState(null);
@@ -74,6 +75,7 @@ export default function DataRows({ quotes: visibleQuotes, onQuotesLoaded }) {
                     <th>Name</th>
                     <th>Symbol</th>
                     <th>Price</th>
+                    <th>More</th>
                 </tr>
             </thead>
             <tbody>
@@ -82,6 +84,9 @@ export default function DataRows({ quotes: visibleQuotes, onQuotesLoaded }) {
                         <td>{item.name}</td>
                         <td className='symbol'>{item.symbol}</td>
                         <td className='price'>{item.quote ? '$' + item.quote.c.toFixed(2) : 'N/a'}</td>
+                        <td className='details-link'>
+                            <Link to='/details' onClick={() => onSelectStock(item)}>See More</Link>
+                        </td>
                     </tr>
                 ))}
             </tbody>

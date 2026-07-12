@@ -1,0 +1,36 @@
+.details {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+}
+
+.details h2 {
+    color: var(--text-h);
+    margin: 16px 0;
+}
+
+.details table {
+    width: 100%;
+    max-width: 420px;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.details td {
+    padding: 12px 20px;
+    font-size: 16px;
+    color: var(--text-h);
+    border-top: 1px solid var(--border);
+}
+
+.details tr:nth-child(even) {
+    background: var(--code-bg);
+}
+
+.details .empty-state {
+    padding: 24px;
+    text-align: center;
+    color: var(--text);
+}
