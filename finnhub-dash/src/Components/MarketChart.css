@@ -1,0 +1,44 @@
+.market-chart {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 24px 24px;
+}
+
+.market-chart-card {
+    box-sizing: border-box;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.market-chart-card h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+.market-chart .empty-state {
+    padding: 24px;
+    text-align: center;
+    color: var(--text);
+}
+
+.chart-tooltip {
+    padding: 8px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.chart-tooltip-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+.chart-tooltip-label {
+    font-size: 13px;
+    color: var(--text);
+}

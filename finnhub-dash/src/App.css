@@ -1,8 +1,17 @@
+.app-shell {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex: 1;
+    min-height: 100%;
+}
+
 .app-layout {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     flex: 1;
+    min-width: 0;
     min-height: 100%;
     gap: 20px;
     text-align: left;
@@ -24,6 +33,12 @@
 
 @media (max-width: 520px) {
     .app-top {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-shell {
         flex-direction: column;
     }
 }

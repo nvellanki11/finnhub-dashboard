@@ -1,12 +1,12 @@
 import {useState, useEffect} from 'react';
-import './InfoPage.css'
+import './About.css'
 
-export default function InfoPage() {
+export default function About() {
 
     return (
-        <div className='topbar-container'>
+        <div className='container'>
             <div className="data-origin">
-                <h2>Data From: Finnhub.io</h2>
+                <h2>Data From Finnhub.io Quote API</h2>
             </div>
             <div className="data-from">
                 <h2>Prices Updated in Real Time </h2>

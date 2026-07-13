@@ -1,9 +1,10 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router';
 import { DefaultApi } from 'finnhub';
+import MarketChart from './MarketChart';
 import './DataRows.css';
 
-export default function DataRows({ quotes: visibleQuotes, onQuotesLoaded, onSelectStock }) {
+export default function DataRows({ quotes: visibleQuotes, onQuotesLoaded }) {
     const [micronQuote, setMicronQuote] = useState(null);
     const [sandiskQuote, setSandiskQuote] = useState(null);
     const [teslaQuote, setTeslaQuote] = useState(null);
@@ -68,6 +69,7 @@ export default function DataRows({ quotes: visibleQuotes, onQuotesLoaded, onSele
     }, [quotes, onQuotesLoaded]);
 
   return (
+    <>
     <div className='data-rows'>
         <table>
             <thead>
@@ -85,7 +87,7 @@ export default function DataRows({ quotes: visibleQuotes, onQuotesLoaded, onSele
                         <td className='symbol'>{item.symbol}</td>
                         <td className='price'>{item.quote ? '$' + item.quote.c.toFixed(2) : 'N/a'}</td>
                         <td className='details-link'>
-                            <Link to='/details' onClick={() => onSelectStock(item)}>See More</Link>
+                            <Link to={`/details/${item.symbol}`}>See More</Link>
                         </td>
                     </tr>
                 ))}
@@ -95,5 +97,7 @@ export default function DataRows({ quotes: visibleQuotes, onQuotesLoaded, onSele
             <p className='empty-state'>No stocks match your search.</p>
         )}
     </div>
+    <MarketChart quotes={visibleQuotes} />
+    </>
   );
 }
